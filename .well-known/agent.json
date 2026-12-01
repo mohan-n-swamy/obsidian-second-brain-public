@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "name": "obsidian-second-brain-public",
+  "title": "Obsidian Second Brain \u2014 Two-Vault AI Knowledge System",
+  "description": "Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.",
+  "license": "MIT",
+  "url": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/",
+  "repository": "https://github.com/mohan-n-swamy/obsidian-second-brain-public",
+  "documentationUrl": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms-full.txt",
+  "llmsTxtUrl": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms.txt",
+  "aiManifestUrl": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/ai-manifest.json",
+  "capabilities": [
+    "Ready-to-open dual Obsidian vaults (`vaults/engineering-hub/` and `vaults/knowledge-garden/`) with sample notes, `VAULT-RULES.md`, and `SEARCH.md`.",
+    "Golden-ratio warm dark-mode CSS snippets (`golden-ratio-theme.css`, `typed-pages.css`, `footnotes-subtle.css`) ready to toggle in Obsidian Appearance settings.",
+    "Native Obsidian `.base` view (`-1.atlas/active-projects.base`) alongside Dataview MOC indices.",
+    "Report-only `bin/vault-linter.py` checking dead Dataview queries, folder depth ceilings, unbalanced markers, and PII phone/WhatsApp leaks.",
+    "Collision-free `bin/bot-outbox-collect.py` enforcing single-writer safety for background agents."
+  ],
+  "keywords": [
+    "obsidian",
+    "second-brain",
+    "pkm",
+    "personal-knowledge-management",
+    "para-method",
+    "markdown",
+    "local-first",
+    "ai-agents",
+    "knowledge-graph",
+    "claude-code"
+  ]
+}

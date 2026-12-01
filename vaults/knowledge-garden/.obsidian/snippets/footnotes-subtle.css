@@ -1,0 +1,51 @@
+/* footnotes-subtle.css
+   Make footnotes recede so body text dominates.
+   - inline markers [^x]: small, faint grey, low-key superscript
+   - footnote definitions (bibliography at bottom): grey + smaller
+   Theme-aware (uses Obsidian colour vars) so it tracks light/dark.
+   Enable in Settings → Appearance → CSS snippets (or appearance.json). */
+
+/* ---- Inline footnote markers ---- */
+/* Reading view */
+.markdown-rendered sup.footnote-ref a,
+.markdown-rendered a.footnote-ref {
+  color: var(--text-faint);
+  font-size: 0.68em;
+  font-weight: 400;
+  opacity: 0.85;
+  text-decoration: none;
+}
+.markdown-rendered sup.footnote-ref a:hover {
+  color: var(--text-muted);
+  opacity: 1;
+}
+/* Live Preview / source */
+.cm-s-obsidian .cm-footref,
+.cm-s-obsidian .cm-link.cm-footref {
+  color: var(--text-faint);
+  font-size: 0.85em;
+}
+
+/* ---- Footnote definitions block (the bibliography) ---- */
+.markdown-rendered .footnotes,
+.markdown-rendered section.footnotes,
+.markdown-rendered ol.footnotes-list,
+.markdown-rendered [data-footnotes] {
+  color: var(--text-muted);
+  font-size: 0.84em;
+  line-height: 1.45;
+}
+/* keep the links in the bibliography readable but not loud */
+.markdown-rendered .footnotes a,
+.markdown-rendered section.footnotes a,
+.markdown-rendered ol.footnotes-list a {
+  color: var(--text-muted);
+}
+.markdown-rendered .footnotes a:hover {
+  color: var(--text-normal);
+}
+/* the ↩ back-reference arrow — barely there */
+.markdown-rendered .footnote-backref {
+  color: var(--text-faint);
+  opacity: 0.6;
+}

@@ -1,0 +1,1080 @@
+/* KnowledgeGarden theme — pixel-exact DENSE vault.css (2026-08-16 pack).
+   Tokens and component rules copied from
+   4.reference/design/2026-08-16-vault-pages/{tokens,vault.css}.
+   No invented sizes. Colour signals TYPE, never urgency. */
+
+@import url("https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap");
+
+/* ── golden-ratio tokens (spacing + type + radius) ── */
+body {
+  --space-3xs: 2.4px;
+  --space-2xs: 3.8px;
+  --space-xs: 6.1px;
+  --space-sm: 9.9px;
+  --space-md: 16px;
+  --space-lg: 25.9px;
+  --space-xl: 41.9px;
+  --space-2xl: 67.8px;
+  --space-3xl: 109.7px;
+  --space-4xl: 177.5px;
+  --text-3xs: 7.7px;
+  --text-2xs: 9.9px;
+  --text-xs: 12.6px;
+  --text-sm: 14.2px;
+  --text-base: 16px;
+  --text-md: 20.4px;
+  --text-lg: 25.9px;
+  --leading-tight: 1.1;
+  --leading-snug: 1.272;
+  --leading-body: 1.272; /* DENSE collapses body to snug */
+  --tracking-tight: -0.015em;
+  --tracking-caps: 0.11em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --rule-width: 1px;
+  --rule-width-strong: 1.5px;
+  --radius-xs: 2.4px;
+  --radius-sm: 3.8px;
+  --radius-md: 6.1px;
+  --radius-pill: 999px;
+  --width-md: 729px;
+  --gutter: 109.7px;
+  --kx-meta: 177.5px;
+  --section-gap: calc(var(--text-base) * var(--leading-body) * 2); /* 2 body lines */
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-body: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "Host Grotesk", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── DENSE grounds — vault.css :root + [data-theme] ── */
+.theme-light, .theme-light body {
+  --background-primary: #FFFFFF;
+  --background-primary-alt: #FAFAFA;
+  --background-secondary: #FFFFFF;
+  --background-secondary-alt: #F5F5F5;
+  --background-modifier-border: #E8E8E8;
+  --background-modifier-border-hover: #111111;
+  --background-modifier-hover: rgba(17, 17, 17, 0.04);
+  --background-modifier-active-hover: rgba(17, 17, 17, 0.06);
+  --background-modifier-form-field: #FAFAFA;
+  --titlebar-background: #FFFFFF;
+  --titlebar-background-focused: #FFFFFF;
+  --text-normal: #404040;
+  --text-muted: #8C8C8C;
+  --text-faint: #8C8C8C;
+  --text-heading: #111111;
+  --text-accent: #2F5D72;
+  --text-accent-hover: #111111;
+  --text-on-accent: #FDFAF3;
+  --interactive-accent: #C4472F;
+  --interactive-accent-hover: #A83A28;
+  --interactive-normal: #FFFFFF;
+  --interactive-hover: #FAFAFA;
+  --hr-color: #F0F0F0;
+  --blockquote-border-color: #111111;
+  --code-background: #FAFAFA;
+  --table-border-color: #F0F0F0;
+  --table-header-border-color: #E8E8E8;
+  --table-header-background: transparent;
+  --table-row-background-hover: transparent;
+  --nav-item-color: #8C8C8C;
+  --nav-item-color-active: #111111;
+  --nav-item-color-selected: #111111;
+  --nav-item-background-active: transparent;
+  --nav-item-background-selected: transparent;
+  --tab-background-active: #FFFFFF;
+  --tab-text-color: #8C8C8C;
+  --tab-text-color-active: #111111;
+  --tab-outline-color: #E8E8E8;
+  --divider-color: #E8E8E8;
+  --prompt-border-color: #E8E8E8;
+  --kx-rule: #F0F0F0;
+  --kx-border: #E8E8E8;
+  --kx-border-strong: #111111;
+  --kx-bg: #FFFFFF;
+  --color-accent: #C4472F;
+  --caret-color: #111111;
+  --indentation-guide-color: #E8E8E8;
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: #E8E8E8;
+  --shadow-s: none;
+  --shadow-l: none;
+}
+
+.theme-dark, .theme-dark body {
+  --background-primary: #0A0A0A;
+  --background-primary-alt: #111111;
+  --background-secondary: #0A0A0A;
+  --background-secondary-alt: #050505;
+  --background-modifier-border: #1F1F1F;
+  --background-modifier-border-hover: #EDEDED;
+  --background-modifier-hover: rgba(237, 237, 237, 0.05);
+  --background-modifier-active-hover: rgba(237, 237, 237, 0.08);
+  --background-modifier-form-field: #111111;
+  --titlebar-background: #0A0A0A;
+  --titlebar-background-focused: #0A0A0A;
+  --text-normal: #B4B4B4;
+  --text-muted: #7A7A7A;
+  --text-faint: #7A7A7A;
+  --text-heading: #EDEDED;
+  --text-accent: #6D97A6;
+  --text-accent-hover: #EDEDED;
+  --text-on-accent: #171614;
+  --interactive-accent: #F0765A;
+  --interactive-accent-hover: #E2563A;
+  --interactive-normal: #0A0A0A;
+  --interactive-hover: #111111;
+  --hr-color: #171717;
+  --blockquote-border-color: #EDEDED;
+  --code-background: #111111;
+  --table-border-color: #171717;
+  --table-header-border-color: #1F1F1F;
+  --table-header-background: transparent;
+  --table-row-background-hover: transparent;
+  --nav-item-color: #7A7A7A;
+  --nav-item-color-active: #EDEDED;
+  --nav-item-color-selected: #EDEDED;
+  --nav-item-background-active: transparent;
+  --nav-item-background-selected: transparent;
+  --tab-background-active: #0A0A0A;
+  --tab-text-color: #7A7A7A;
+  --tab-text-color-active: #EDEDED;
+  --tab-outline-color: #1F1F1F;
+  --divider-color: #1F1F1F;
+  --prompt-border-color: #1F1F1F;
+  --kx-rule: #171717;
+  --kx-border: #1F1F1F;
+  --kx-border-strong: #EDEDED;
+  --kx-bg: #0A0A0A;
+  --color-accent: #F0765A;
+  --caret-color: #EDEDED;
+  --indentation-guide-color: #1F1F1F;
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: #1F1F1F;
+  --shadow-s: none;
+  --shadow-l: none;
+}
+
+.theme-light, .theme-dark {
+  --font-text: var(--font-body);
+  --font-interface: var(--font-body);
+  --font-monospace: var(--font-mono);
+  --font-monospace-theme: var(--font-mono);
+  --font-text-size: var(--text-base);
+  --font-ui-smaller: var(--text-2xs);
+  --font-ui-small: var(--text-xs);
+  --font-ui-medium: var(--text-sm);
+  --font-ui-large: var(--text-base);
+  --h1-size: var(--text-md);
+  --h1-weight: var(--weight-medium);
+  --h1-line-height: var(--leading-tight);
+  --h2-size: var(--text-2xs);
+  --h2-weight: var(--weight-medium);
+  --h2-line-height: 1.3;
+  --h3-size: var(--text-xs);
+  --h3-weight: var(--weight-medium);
+  --h4-size: var(--text-xs);
+  --h4-weight: var(--weight-medium);
+  --h5-size: var(--text-2xs);
+  --h6-size: var(--text-2xs);
+  --p-spacing: var(--space-sm);
+  --list-spacing: var(--space-sm);
+  --line-height: var(--leading-body);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-decoration: none;
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--text-heading);
+  --icon-color-active: var(--text-heading);
+  --icon-color-focused: var(--text-heading);
+  --radius-s: var(--radius-xs);
+  --radius-m: var(--radius-sm);
+  --radius-l: var(--radius-md);
+  --checkbox-radius: var(--radius-xs);
+  --checkbox-size: 12.6px;
+  --checkbox-color: var(--kx-type-ink, var(--interactive-accent));
+}
+
+/* ── chrome: no cards, no fills, hairlines ── */
+.workspace-leaf, .workspace-tabs, .workspace-tab-header,
+.workspace-tab-header-container, .workspace-split,
+.mod-left-split, .mod-right-split, .status-bar,
+.sidebar-toggle-button, .workspace-ribbon,
+.nav-header, .nav-files-container, .search-result-container {
+  box-shadow: none !important;
+}
+.workspace-tab-header.is-active {
+  box-shadow: none;
+  border-bottom: var(--rule-width-strong) solid var(--kx-type-ink, var(--kx-border-strong));
+}
+.nav-folder-title, .nav-file-title { border-radius: 0; }
+.tree-item-self { border-radius: 0; }
+.menu, .prompt, .modal {
+  border: var(--rule-width) solid var(--kx-border);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+.vertical-tab-header-group-title {
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+}
+
+/* ── reading view page geometry (.page max-width 729) ── */
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--text-normal);
+  background: var(--kx-bg);
+}
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-source-view.mod-cm6 .cm-content {
+  max-width: var(--width-lg); /* 1180 — use the pane, not the 729 mock column */
+  margin-left: auto;
+  margin-right: auto;
+}
+.markdown-preview-view .markdown-preview-sizer {
+  display: block;
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-2xl);
+  padding-right: var(--space-lg);
+  padding-left: var(--space-lg);
+  overflow-x: hidden; /* clip the section hairline */
+}
+
+/* Each heading WRAPPER hangs in the gutter and the next sibling sits
+   beside it (BFC). Next ## clears. No page-level grid — that stacked
+   every label in col 1 and let body fill col 2 on its own. */
+@media (min-width: 760px) {
+  .markdown-preview-view .markdown-preview-sizer {
+    padding-left: 125.7px; /* gutter 109.7 + gap 16 */
+  }
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2),
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Decisions made today"]),
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Roles touched today"]),
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Notes"]) {
+    float: left;
+    clear: both;
+    width: var(--gutter);
+    margin-left: -125.7px;
+    margin-right: var(--space-md);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: var(--section-gap); /* padding, not margin — floats collapse */
+    position: relative;
+  }
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2) + *,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Decisions made today"]) + *,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Roles touched today"]) + *,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Notes"]) + * {
+    overflow: hidden;
+    margin-top: 0;
+    padding-top: var(--section-gap);
+  }
+  /* First line of the section body sits on the heading baseline, not above the hairline */
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2) + * > ol,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2) + * > ul,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2) + * > p,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2) + * > table,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2) + * > .table-view-table,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3) + * > ul {
+    margin-top: 0;
+    padding-top: var(--space-xs);
+  }
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2) > h2,
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3) > h3 {
+    margin-top: 0;
+    margin-bottom: 0;
+    max-width: none;
+  }
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2[data-heading="Capture as the day unfolds"]) {
+    display: none;
+  }
+}
+
+/* ── headings ── */
+.markdown-preview-view h1,
+.markdown-rendered h1,
+.cm-header-1 {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-heading);
+  margin: 0 0 var(--space-sm);
+}
+/* Banner carries the title — hide the duplicate inline title / H1 */
+.markdown-preview-view.kx-daily .inline-title,
+.markdown-preview-view.kx-daily .mod-header,
+.markdown-preview-view.kx-weekly .inline-title,
+.markdown-preview-view.kx-person .inline-title,
+.markdown-preview-view.kx-meeting .inline-title,
+.markdown-preview-view.kx-ledger .inline-title,
+.markdown-preview-view.kx-tracker .inline-title,
+.markdown-preview-view.kx-review .inline-title,
+.markdown-preview-view h1:has(+ .callout[data-callout="daily"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="weekly"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="review"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="person"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="meeting"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="tracker"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="digest"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="ledger"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="wiki"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="source-note"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="project"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="okr"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="goal"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="raw"]),
+.markdown-preview-view h1:has(+ .callout[data-callout="book"]) {
+  display: none;
+}
+
+.markdown-preview-view h2,
+.markdown-rendered h2 {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--kx-type-ink);
+  border-top: none;
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  margin-top: var(--section-gap);
+  margin-bottom: var(--space-sm);
+  background-color: var(--kx-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  position: relative;
+  float: none;
+  width: auto;
+  max-width: var(--gutter);
+}
+/* Full-width 1px hairline, then a 1.5px type-ink tick over the gutter only.
+   Matches vault.css DENSE .sec border-top + .sec::before. */
+.markdown-preview-view h2::after,
+.markdown-rendered h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2000px;
+  height: var(--rule-width);
+  background: var(--kx-border);
+  pointer-events: none;
+}
+.markdown-preview-view h2::before,
+.markdown-rendered h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--gutter);
+  height: var(--rule-width-strong);
+  background: var(--kx-type-ink);
+  z-index: 1;
+  pointer-events: none;
+}
+.cm-header-2 {
+  font-size: var(--text-xs) !important;
+  font-weight: var(--weight-medium) !important;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-muted) !important;
+}
+
+.markdown-preview-view h3,
+.markdown-rendered h3,
+.cm-header-3 {
+  float: none;
+  width: auto;
+  position: static;
+  margin-left: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: var(--space-3xs);
+  border-bottom: var(--rule-width) solid var(--kx-border);
+  border-top: none;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-2xs);
+}
+
+/* Daily capture h3s are first-class sections in the mock (gutter + hairline + tick).
+   Heading strings stay ### — machine contract. Parent "Capture as the day unfolds" hides. */
+.markdown-preview-view h2[data-heading="Capture as the day unfolds"] {
+  display: none;
+}
+.markdown-preview-view h3[data-heading="Decisions made today"],
+.markdown-preview-view h3[data-heading="Roles touched today"],
+.markdown-preview-view h3[data-heading="Notes"],
+.markdown-rendered h3[data-heading="Decisions made today"],
+.markdown-rendered h3[data-heading="Roles touched today"],
+.markdown-rendered h3[data-heading="Notes"] {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--kx-type-ink);
+  border: none;
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  margin-top: var(--section-gap);
+  margin-bottom: var(--space-sm);
+  background: var(--kx-bg);
+  position: relative;
+}
+.markdown-preview-view h3[data-heading="Decisions made today"]::after,
+.markdown-preview-view h3[data-heading="Roles touched today"]::after,
+.markdown-preview-view h3[data-heading="Notes"]::after,
+.markdown-rendered h3[data-heading="Decisions made today"]::after,
+.markdown-rendered h3[data-heading="Roles touched today"]::after,
+.markdown-rendered h3[data-heading="Notes"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2000px;
+  height: var(--rule-width);
+  background: var(--kx-border);
+  pointer-events: none;
+}
+.markdown-preview-view h3[data-heading="Decisions made today"]::before,
+.markdown-preview-view h3[data-heading="Roles touched today"]::before,
+.markdown-preview-view h3[data-heading="Notes"]::before,
+.markdown-rendered h3[data-heading="Decisions made today"]::before,
+.markdown-rendered h3[data-heading="Roles touched today"]::before,
+.markdown-rendered h3[data-heading="Notes"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--gutter);
+  height: var(--rule-width-strong);
+  background: var(--kx-type-ink);
+  z-index: 1;
+  pointer-events: none;
+}
+@media (min-width: 760px) {
+  .markdown-preview-view h3[data-heading="Decisions made today"],
+  .markdown-preview-view h3[data-heading="Roles touched today"],
+  .markdown-preview-view h3[data-heading="Notes"],
+  .markdown-rendered h3[data-heading="Decisions made today"],
+  .markdown-rendered h3[data-heading="Roles touched today"],
+  .markdown-rendered h3[data-heading="Notes"] {
+    float: none;
+    width: auto;
+    max-width: var(--gutter);
+    margin-left: 0;
+    margin-right: 0;
+    position: relative;
+    top: auto;
+    background: var(--kx-bg);
+  }
+}
+
+/* ── answer line: first paragraph after a typed banner ── */
+.markdown-preview-view .callout[data-callout="daily"] + p,
+.markdown-preview-view .callout[data-callout="weekly"] + p,
+.markdown-preview-view .callout[data-callout="review"] + p,
+.markdown-preview-view .callout[data-callout="person"] + p,
+.markdown-preview-view .callout[data-callout="meeting"] + p,
+.markdown-preview-view .callout[data-callout="tracker"] + p,
+.markdown-preview-view .callout[data-callout="digest"] + p,
+.markdown-preview-view .callout[data-callout="ledger"] + p,
+.markdown-preview-view .callout[data-callout="wiki"] + p,
+.markdown-preview-view .callout[data-callout="source-note"] + p,
+.markdown-preview-view .callout[data-callout="project"] + p,
+.markdown-preview-view .callout[data-callout="okr"] + p,
+.markdown-preview-view .callout[data-callout="goal"] + p,
+.markdown-preview-view .callout[data-callout="raw"] + p,
+.markdown-preview-view .callout[data-callout="book"] + p {
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-normal);
+  margin: 0 0 var(--space-xl);
+  max-width: none;
+  position: relative;
+  background: var(--kx-bg);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-width) solid var(--kx-border);
+}
+.markdown-preview-view .callout + p strong,
+.markdown-preview-view .callout + p b {
+  font-weight: var(--weight-medium);
+  color: var(--text-heading);
+}
+
+/* ── bolds are heading-ink, never a louder size ── */
+.markdown-preview-view strong,
+.markdown-preview-view b,
+.markdown-rendered strong,
+.markdown-rendered b,
+.cm-strong {
+  font-weight: var(--weight-medium);
+  color: var(--text-heading);
+}
+
+/* ── prose ── */
+.markdown-preview-view p {
+  margin: 0 0 var(--space-sm);
+  max-width: none;
+  color: var(--text-normal);
+}
+.markdown-preview-view a.internal-link,
+.markdown-preview-view a.external-link {
+  color: var(--text-accent);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+.markdown-preview-view a.internal-link:hover,
+.markdown-preview-view a.external-link:hover {
+  color: var(--text-heading);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.markdown-preview-view hr {
+  border: none;
+  border-top: var(--rule-width) solid var(--kx-rule);
+  margin: var(--space-lg) 0;
+}
+.markdown-preview-view blockquote {
+  border-left: var(--rule-width-strong) solid var(--kx-border-strong);
+  background: none;
+  padding: 0 0 0 var(--space-sm);
+  margin: 0 0 var(--space-md);
+  color: var(--text-normal);
+}
+
+/* ── ranked lists (Top 3, prep asks) ── */
+.markdown-preview-view ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+  counter-reset: kx-rank;
+}
+.markdown-preview-view ol > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: baseline;
+  color: var(--text-normal);
+  padding: 0;
+}
+.markdown-preview-view ol > li::before {
+  counter-increment: kx-rank;
+  content: counter(kx-rank);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.markdown-preview-view ol > li > p { margin: 0; max-width: none; }
+
+/* ── plain lists ── */
+.markdown-preview-view ul:not(.contains-task-list):not(.has-list-bullet) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+.markdown-preview-view ul:not(.contains-task-list) > li {
+  position: relative;
+  padding-left: var(--space-md);
+  color: var(--text-normal);
+}
+.markdown-preview-view ul:not(.contains-task-list) > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: var(--space-3xs);
+  height: var(--space-3xs);
+  border-radius: var(--radius-pill);
+  background: var(--text-muted);
+}
+
+/* decisions: green spine dots (mock .decisions) */
+.markdown-preview-view h2[data-heading="Decisions"] + ul > li::before,
+.markdown-preview-view h2[data-heading="Decisions made today"] + ul > li::before,
+.markdown-preview-view h2[data-heading="On the table"] + ul > li::before,
+.markdown-preview-view h3[data-heading="Decisions made today"] + ul > li::before {
+  background: #78B394;
+  width: var(--space-xs);
+  height: var(--space-xs);
+  top: 0.45em;
+}
+/* notes: mock .plain — 2.4px muted pill */
+.markdown-preview-view h3[data-heading="Notes"] + ul > li::before {
+  width: var(--space-3xs);
+  height: var(--space-3xs);
+  top: 0.62em;
+  background: var(--text-muted);
+}
+
+/* ── tables (markdown + Dataview) ── */
+.markdown-preview-view table,
+.markdown-rendered table,
+.table-view-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+  margin: 0 0 var(--section-gap);
+}
+.markdown-preview-view th,
+.markdown-rendered th,
+.table-view-table > thead > tr > th {
+  text-align: left !important;
+  font-weight: var(--weight-medium) !important;
+  font-size: var(--text-2xs) !important;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-muted) !important;
+  background: none !important;
+  border: none !important;
+  border-bottom: var(--rule-width) solid var(--kx-border) !important;
+  padding: 0 var(--space-sm) var(--space-2xs) 0 !important;
+}
+.markdown-preview-view td,
+.markdown-rendered td,
+.table-view-table > tbody > tr > td {
+  border: none !important;
+  border-bottom: var(--rule-width) solid var(--kx-rule) !important;
+  padding: var(--space-xs) var(--space-sm) var(--space-xs) 0 !important;
+  background: none !important;
+  color: var(--text-normal);
+  vertical-align: top;
+  font-weight: var(--weight-regular);
+}
+.table-view-table > thead > tr,
+.table-view-table > tbody > tr {
+  margin: 0;
+}
+.table-view-table > tbody > tr:hover {
+  background: none !important;
+}
+.markdown-preview-view td strong,
+.markdown-preview-view td b,
+.table-view-table td strong {
+  color: var(--text-heading);
+  font-weight: var(--weight-medium);
+}
+.markdown-preview-view th:last-child,
+.markdown-preview-view td:last-child,
+.table-view-table th:last-child,
+.table-view-table td:last-child {
+  padding-right: 0 !important;
+}
+
+/* Delegated table: Asked for · Owner · Days dark (daily-note.html) */
+.markdown-preview-view h2[data-heading="Delegated, waiting"] + .block-language-dataview table th:nth-child(2),
+.markdown-preview-view h2[data-heading="Delegated, waiting"] + .block-language-dataview table td:nth-child(2) {
+  width: 20%;
+}
+.markdown-preview-view h2[data-heading="Delegated, waiting"] + .block-language-dataview table th:nth-child(3),
+.markdown-preview-view h2[data-heading="Delegated, waiting"] + .block-language-dataview table td:nth-child(3) {
+  width: 22%;
+}
+.markdown-preview-view h2[data-heading="Delegated, waiting"] + .block-language-dataview table td:first-child {
+  color: var(--text-heading);
+  font-weight: var(--weight-medium);
+}
+.markdown-preview-view h2[data-heading="Delegated, waiting"] + .block-language-dataview table td:last-child {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+}
+/* ── work-backward plan tables ── */
+.markdown-preview-view h2[data-heading="Work-backward plan"] + table,
+.markdown-preview-view h2[data-heading="Work backward plan"] + table,
+.wb-project table:first-of-type,
+.wb-okr table:first-of-type,
+.wb-goal table:first-of-type {
+  table-layout: auto;
+}
+.markdown-preview-view h2[data-heading="Work-backward plan"] + table td:first-child,
+.markdown-preview-view h2[data-heading="Work backward plan"] + table td:first-child {
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  width: 6.5rem;
+  position: relative;
+  padding-left: var(--space-lg);
+}
+.markdown-preview-view h2[data-heading="Work-backward plan"] + table td:first-child::before,
+.markdown-preview-view h2[data-heading="Work backward plan"] + table td:first-child::before {
+  content: "";
+  position: absolute;
+  left: 2.4px;
+  top: 50%;
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  margin-top: calc(var(--space-2xs) / -2);
+  border-radius: var(--radius-pill);
+  background: var(--kx-bg);
+  border: 1.5px solid var(--text-muted);
+}
+.markdown-preview-view h2[data-heading="Work-backward plan"] + table tr:first-child td:first-child::before,
+.markdown-preview-view h2[data-heading="Work backward plan"] + table tr:first-child td:first-child::before {
+  background: var(--kx-type-ink, var(--kx-border-strong));
+  border-color: var(--kx-type-ink, var(--kx-border-strong));
+}
+
+/* ── weekly / review log (Moved / Stuck / Next) ── */
+.markdown-preview-view h2[data-heading="Weekly tracking"] ~ h3,
+.markdown-preview-view h2[data-heading="Check-in log"] ~ h3,
+.markdown-preview-view h2[data-heading="Progress reviews"] ~ h3 {
+  float: none;
+  width: auto;
+  position: static;
+  margin-left: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+  text-transform: none;
+  border: none;
+  padding: var(--space-sm) 0 0;
+  color: var(--text-muted);
+}
+.markdown-preview-view h3 + ul > li strong:first-child {
+  display: inline;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+  margin-right: var(--space-2xs);
+}
+
+/* ── empty / caption lines ── */
+.markdown-preview-view h2 + p em,
+.markdown-preview-view h2 + p > em:only-child {
+  font-style: normal;
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  display: block;
+}
+
+/* ── task rows: checkbox + the line (tags stay on the sentence) ── */
+.markdown-preview-view ul.contains-task-list,
+.block-language-tasks,
+.block-language-dataview,
+.block-language-tasks ul,
+.block-language-dataview ul.contains-task-list {
+  list-style: none;
+  margin: 0 0 var(--section-gap);
+  padding: 0;
+  display: grid;
+  gap: 0;
+  width: 100%;
+}
+.markdown-preview-view li.task-list-item,
+.block-language-tasks li.task-list-item,
+.dataview li.task-list-item,
+.dataview li.task-list-basic-item {
+  display: grid;
+  grid-template-columns: 12.6px minmax(0, 1fr) minmax(0, var(--kx-meta));
+  column-gap: var(--space-sm);
+  align-items: baseline;
+  padding: var(--space-sm) 0;
+  margin: 0;
+  width: 100%;
+  border-bottom: var(--rule-width) solid var(--kx-rule);
+  background: none !important;
+  box-shadow: none !important;
+  transition: none;
+}
+.markdown-preview-view li.task-list-item::before,
+.block-language-tasks li.task-list-item::before,
+.dataview li.task-list-item::before {
+  display: none;
+}
+.markdown-preview-view li.task-list-item > .task-list-item-checkbox,
+.block-language-tasks li.task-list-item > .task-list-item-checkbox,
+.dataview li.task-list-item > .task-list-item-checkbox {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  top: 0;
+}
+.markdown-preview-view li.task-list-item > .task-description,
+.block-language-tasks li.task-list-item > .task-description {
+  grid-column: 2 / 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--kx-meta));
+  column-gap: var(--space-sm);
+  min-width: 0;
+}
+.markdown-preview-view li.task-list-item > p,
+.markdown-preview-view li.task-list-item > .tasks-list-text {
+  grid-column: 2;
+  margin: 0;
+  max-width: none;
+  color: var(--text-normal);
+}
+.task-description > .tasks-list-text,
+.task-description > span:first-child {
+  grid-column: 1;
+  min-width: 0;
+  color: var(--text-normal);
+}
+.task-description > .task-extras,
+li.task-list-item > .task-extras {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3xs);
+  text-align: right;
+  border-left: var(--rule-width) solid var(--kx-rule);
+  padding-left: var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+li.task-list-item > .task-extras {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+input.task-list-item-checkbox,
+.markdown-preview-view input[type="checkbox"] {
+  width: 12.6px;
+  height: 12.6px;
+  margin: 0;
+  border: 1px solid var(--kx-border-strong);
+  border-radius: var(--radius-xs);
+  opacity: 0.45;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+}
+input.task-list-item-checkbox:checked,
+.markdown-preview-view input[type="checkbox"]:checked {
+  opacity: 1;
+  background: var(--kx-type-ink, var(--kx-border-strong));
+  border-color: transparent;
+  background-image: none;
+}
+li.task-list-item.is-checked,
+li.task-list-item.is-checked .tasks-list-text,
+li.task-list-item.is-checked p {
+  color: var(--text-muted);
+}
+li.task-list-item.is-checked strong,
+li.task-list-item.is-checked b {
+  color: var(--text-normal);
+  font-weight: var(--weight-medium);
+}
+
+/* metadata chips: figures only, no fill, no emoji */
+.task-due, .task-scheduled, .task-start, .task-created,
+.task-done, .task-cancelled, .task-recurring,
+.task-extras, .tasks-backlink,
+span.task-due, span.task-scheduled, span.task-start,
+span.task-recurring, span.task-done {
+  font-size: var(--text-xs) !important;
+  font-weight: var(--weight-regular);
+  color: var(--text-muted) !important;
+  background: none !important;
+  padding: 0 !important;
+  border: none !important;
+  filter: none;
+  opacity: 1;
+}
+.task-due, .task-scheduled {
+  color: var(--text-heading) !important;
+  font-weight: var(--weight-medium) !important;
+}
+.tasks-list-text .task-priority,
+span.task-priority,
+.task-urgency,
+.tasks-urgency {
+  display: none !important;
+}
+
+/* Dataview inline fields: flat, 12.6, muted */
+.inline-field-key,
+.inline-field-value,
+.inline-field-standalone-value,
+.dataview.inline-field-key,
+.dataview.inline-field-value,
+.dataview.inline-field-standalone-value {
+  background: none !important;
+  color: var(--text-muted) !important;
+  font-family: var(--font-body) !important;
+  font-size: var(--text-xs) !important;
+  padding: 0 !important;
+}
+
+/* group headings = mock .mono labels (Today / Tomorrow) */
+.block-language-tasks h4,
+.block-language-tasks h5,
+.block-language-tasks h6,
+.tasks-group-heading,
+.dataview.result-group,
+.dataview .small-text {
+  font-size: var(--text-xs) !important;
+  font-weight: var(--weight-medium) !important;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-muted) !important;
+  border: none !important;
+  margin: var(--space-md) 0 var(--space-sm) !important;
+  padding: 0 !important;
+  filter: none;
+  float: none;
+  width: auto;
+  position: static;
+  background: none;
+}
+.block-language-tasks h4 a,
+.tasks-group-heading a {
+  color: var(--text-muted) !important;
+  text-decoration: none;
+}
+.dataview.small-text::before,
+.dataview.small-text::after { content: none; }
+/* Dataview stuffs the row count into the first TH ("TIME7"). Hide it. */
+.table-view-table thead .dataview.small-text,
+.table-view-table thead .small-text {
+  display: none !important;
+}
+
+/* Dataview LIST = plain list */
+.dataview.list-view-ul,
+.dataview-result-list-root-ul,
+ul.dataview {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+  display: grid;
+  gap: var(--space-sm);
+}
+.dataview.list-view-ul > li,
+.dataview-result-list-ul > li {
+  position: relative;
+  padding-left: var(--space-md);
+  color: var(--text-normal);
+  font-size: var(--text-base);
+}
+.dataview.list-view-ul > li::before,
+.dataview-result-list-ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: var(--space-3xs);
+  height: var(--space-3xs);
+  border-radius: var(--radius-pill);
+  background: var(--text-muted);
+}
+
+/* live query chrome is the RESULT, not a dashed hole */
+.block-language-tasks,
+.block-language-dataview,
+.block-language-dataviewjs {
+  border: none;
+  padding: 0;
+  margin: 0;
+  opacity: 1;
+  background: none;
+}
+.block-language-tasks::before,
+.block-language-dataview::before,
+.block-language-dataviewjs::before { content: none; }
+
+/* source-mode fence still reads as a machine hole */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin,
+pre.frontmatter { }
+
+/* calendar leftover: hide, never a widget */
+.block-language-calendar-nav,
+.block-language-calendar-timeline {
+  display: none !important;
+}
+
+/* ── editor ── */
+.cm-sizer { max-width: var(--width-lg); }
+.cm-line { font-family: var(--font-body); }
+.cm-header { color: var(--text-heading) !important; }
+.cm-em { color: var(--text-muted); }
+.cm-formatting { color: var(--text-faint); }
+
+/* ── print ── */
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .markdown-preview-view .markdown-preview-sizer { display: block; }
+  .markdown-preview-view h2,
+  .markdown-preview-view h3[data-heading="Decisions made today"],
+  .markdown-preview-view h3[data-heading="Roles touched today"],
+  .markdown-preview-view h3[data-heading="Notes"] { position: relative; float: none; }
+  /* ranked lists: the screen grid makes each inline link/bold its own cell in PDF export */
+  .markdown-preview-view ol > li { display: block; position: relative; padding-left: 1.6em; }
+  .markdown-preview-view ol > li::before { position: absolute; left: 0; }
+}
+
+@media (max-width: 759px) {
+  .markdown-preview-view .markdown-preview-sizer {
+    display: block;
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h2),
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Decisions made today"]),
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Roles touched today"]),
+  .markdown-preview-view .markdown-preview-sizer > div:has(> h3[data-heading="Notes"]) {
+    float: none;
+    width: auto;
+    margin-left: 0;
+  }
+  .markdown-preview-view h2, .markdown-rendered h2,
+  .markdown-preview-view h3[data-heading="Decisions made today"],
+  .markdown-preview-view h3[data-heading="Roles touched today"],
+  .markdown-preview-view h3[data-heading="Notes"],
+  .markdown-rendered h3[data-heading="Decisions made today"],
+  .markdown-rendered h3[data-heading="Roles touched today"],
+  .markdown-rendered h3[data-heading="Notes"] {
+    float: none; width: auto; max-width: none; margin-left: 0; position: relative;
+  }
+  .markdown-preview-view li.task-list-item,
+  .block-language-tasks li.task-list-item {
+    grid-template-columns: 12.6px minmax(0, 1fr);
+  }
+  .markdown-preview-view li.task-list-item > .task-description {
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .task-description > .task-extras,
+  li.task-list-item > .task-extras {
+    grid-column: 1;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    text-align: left;
+    border-left: none;
+    padding-left: 0;
+    margin-top: var(--space-3xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

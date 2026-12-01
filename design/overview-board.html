@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Obsidian Second Brain — Two-Vault AI Knowledge Architecture — Architecture & Operations Surface</title>
+<style>
+  :root {
+    --bg: #111110;
+    --panel: #191816;
+    --line: #2E2C28;
+    --ink: #F2EFE9;
+    --muted: #A39E93;
+    --accent: #D97757;
+    --ok: #5CA37C;
+    --warn: #E0A84B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 36px 44px;
+    width: 1440px;
+    min-height: 900px;
+    font-variant-numeric: tabular-nums;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 4px 10px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 15px; max-width: 960px; line-height: 1.45; }
+  .meta-right {
+    text-align: right;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+  }
+  .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+  .kpi-val { font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .kpi-note { font-size: 12px; color: var(--ok); }
+  .flow-bar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    background: var(--bg);
+  }
+  .step-idx {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    color: var(--accent);
+    font-size: 11px;
+  }
+  .arrow { color: var(--muted); font-size: 14px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .panel-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  tr:last-child td { border-bottom: none; }
+  .env-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  code {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--warn);
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="badge">OBSIDIAN · SECOND BRAIN · PARA + ATLAS</div>
+      <h1>Obsidian Second Brain — Two-Vault AI Knowledge Architecture</h1>
+      <div class="sub">Active Engineering Hub (projects.yaml) + Evergreen Knowledge Garden (PARA + Atlas MOCs + Golden-Ratio CSS + Bot Outbox)</div>
+    </div>
+    <div class="meta-right">
+      <div>LICENSE · MIT OPEN SOURCE</div>
+      <div>DATA · SYNTHETIC DEMO SEED</div>
+      <div>CONFIG · .env + ADAPTERS</div>
+    </div>
+  </div>
+  <div class="kpis"><div class="kpi"><div class="kpi-label">Vault Topology</div><div class="kpi-val">2 Vaults</div><div class="kpi-note">Engineering Hub (daily) + Knowledge Garden (evergreen)</div></div><div class="kpi"><div class="kpi-label">Typography Scale</div><div class="kpi-val">Golden φ</div><div class="kpi-note">16px * phi^(n/2) warm lamp-lit CSS snippets included</div></div><div class="kpi"><div class="kpi-label">Bot Isolation</div><div class="kpi-val">Append-Only</div><div class="kpi-note">Unattended agents write only to bot-inbox/<agent>/</div></div><div class="kpi"><div class="kpi-label">Report-Only Linter</div><div class="kpi-val">0 Mutations</div><div class="kpi-note">Checks Dataview paths, depth <=3, markers & PII</div></div></div>
+  <div class="flow-bar"><div class="step"><span class="step-idx">01</span><span>0.capture/ Raw Note</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">02</span><span>Weekly Triage -> 1.field/</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">03</span><span>Stabilize -> wiki/garden/</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">04</span><span>vault-linter.py Audit</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">05</span><span>Open Brain One-Way Vector Index</span></div></div>
+  <div class="panel">
+    <div class="panel-title">Live Synthetic Control Surface · Configurable Invariants</div>
+    <table>
+      <thead><tr><th>Folder / Surface</th><th>Vault</th><th>Role in Knowledge Lifecycle</th><th>Enforced Rule</th></tr></thead>
+      <tbody><tr><td>projects.yaml + wiki/projects/</td><td>engineering-hub</td><td>Machine-readable code registry + active architecture state</td><td>Read projects.yaml first</td></tr><tr><td>-1.atlas/ + *.base</td><td>knowledge-garden</td><td>Curated Maps of Content, Dataview tables & Obsidian Bases</td><td>Validated by vault-linter.py</td></tr><tr><td>0.capture/ -> 1.field/</td><td>knowledge-garden</td><td>Weekly inbox triage into active projects, people & meetings</td><td>Max human depth <= 3</td></tr><tr><td>wiki/garden/</td><td>knowledge-garden</td><td>Stabilized evergreen notes promoted one-way from 1.field/</td><td>Never demote back to field</td></tr><tr><td>bot-inbox/<agent>/</td><td>knowledge-garden</td><td>Exclusive outbox landing zone for autonomous AI agents</td><td>Never overwrites existing notes</td></tr></tbody>
+    </table>
+  </div>
+  <div class="env-strip">
+    <span>Configurable Inputs (.env.example):</span>
+    <code>GARDEN_VAULT_PATH</code><code>ENGINEERING_VAULT_PATH</code><code>bin/vault-linter.py</code><code>golden-ratio-theme.css</code>
+  </div>
+</body>
+</html>

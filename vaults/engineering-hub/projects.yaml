@@ -1,0 +1,19 @@
+version: 1
+updated: '2026-12-01'
+vault: engineering-hub
+description: Active code, technical research, project wikis, and daily engineering logs.
+projects:
+  - id: semantic-memory-mcp
+    aliases: [open-brain, memory-mcp]
+    domain: Platform
+    status: production
+    repo_path: ~/work/open-brain-public
+    wiki_page: semantic-memory-mcp
+    docs: [README.md, docs/PRD.md, docs/HLD.md]
+  - id: support-overlay
+    aliases: [chatwoot-overlay]
+    domain: CustomerOps
+    status: active-dev
+    repo_path: ~/work/chatwoot-public
+    wiki_page: support-overlay
+    docs: [README.md, OVERLAY.md]

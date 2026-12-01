@@ -1,0 +1,596 @@
+/* KnowledgeGarden typed pages — DENSE vault.css + tag-tokens.css, 2026-08-16.
+   Letter tile + Lucide icon + caps kind. Colour = type, never urgency. */
+
+/* ── type inks (light) — vault.css .k-* ── */
+.callout[data-callout="daily"]       { --ti: #C4472F; --to: #FDFAF3; --tt: #A83A28; --tq: #F7D3C8; --callout-icon: lucide-calendar; }
+.callout[data-callout="ledger"]      { --ti: #A83A28; --to: #FDFAF3; --tt: #A83A28; --tq: #F7D3C8; --callout-icon: lucide-list-checks; }
+.callout[data-callout="weekly"]      { --ti: #3F7D5F; --to: #FDFAF3; --tt: #2E5D46; --tq: #CFE2D7; --callout-icon: lucide-refresh-cw; }
+.callout[data-callout="review"]      { --ti: #2E5D46; --to: #FDFAF3; --tt: #2E5D46; --tq: #CFE2D7; --callout-icon: lucide-trending-up; }
+.callout[data-callout="person"]      { --ti: #8B3C2C; --to: #FDFAF3; --tt: #8B3C2C; --tq: #EED6CF; --callout-icon: lucide-user; }
+.callout[data-callout="meeting"]     { --ti: #2C5C6B; --to: #FDFAF3; --tt: #234A57; --tq: #CCDEE3; --callout-icon: lucide-message-square; }
+.callout[data-callout="tracker"]     { --ti: #22415C; --to: #FDFAF3; --tt: #22415C; --tq: #D2E0E4; --callout-icon: lucide-activity; }
+.callout[data-callout="digest"]      { --ti: #2F5D72; --to: #FDFAF3; --tt: #22415C; --tq: #D2E0E4; --callout-icon: lucide-mail; }
+.callout[data-callout="wiki"]        { --ti: #55565A; --to: #FDFAF3; --tt: #3A3A3C; --tq: #E9DDC5; --callout-icon: lucide-book; }
+.callout[data-callout="source-note"] { --ti: #7A5708; --to: #FDFAF3; --tt: #7A5708; --tq: #F7E3AE; --callout-icon: lucide-library; }
+.callout[data-callout="project"]     { --ti: #B3503C; --to: #FDFAF3; --tt: #8B3C2C; --tq: #EED6CF; --callout-icon: lucide-route; }
+.callout[data-callout="okr"]         { --ti: #3B7484; --to: #FDFAF3; --tt: #234A57; --tq: #CCDEE3; --callout-icon: lucide-target; }
+.callout[data-callout="goal"]        { --ti: #3A3A3C; --to: #FDFAF3; --tt: #3A3A3C; --tq: #E9DDC5; --callout-icon: lucide-flag; }
+.callout[data-callout="book"]        { --ti: #B07D0C; --to: #1A1917; --tt: #7A5708; --tq: #F7E3AE; --callout-icon: lucide-book-open; }
+.callout[data-callout="drive"]       { --ti: #3F7387; --to: #FDFAF3; --tt: #234A57; --tq: #CCDEE3; --callout-icon: lucide-hard-drive; }
+.callout[data-callout="capture"]     { --ti: #D89810; --to: #1A1917; --tt: #7A5708; --tq: #E9DDC5; --callout-icon: lucide-inbox; }
+.callout[data-callout="raw"]         { --ti: var(--text-muted); --to: var(--background-primary); --tt: var(--text-heading); --tq: transparent; --callout-icon: lucide-file-text; }
+
+/* ── type inks (dark) ── */
+.theme-dark .callout[data-callout="daily"]       { --ti: #F0765A; --to: #171614; --tt: #F5A08C; --tq: #48211A; }
+.theme-dark .callout[data-callout="ledger"]      { --ti: #F5A08C; --to: #171614; --tt: #F5A08C; --tq: #48211A; }
+.theme-dark .callout[data-callout="weekly"]      { --ti: #78B394; --to: #171614; --tt: #8FC4A6; --tq: #20362B; }
+.theme-dark .callout[data-callout="review"]      { --ti: #6BA286; --to: #171614; --tt: #8FC4A6; --tq: #20362B; }
+.theme-dark .callout[data-callout="person"]      { --ti: #CE7C6B; --to: #171614; --tt: #EE8B80; --tq: #3D211D; }
+.theme-dark .callout[data-callout="meeting"]     { --ti: #6A9AA8; --to: #171614; --tt: #6A9AA8; --tq: #1B3138; }
+.theme-dark .callout[data-callout="tracker"]     { --ti: #A9C3CC; --to: #171614; --tt: #A9C3CC; --tq: #22343C; }
+.theme-dark .callout[data-callout="digest"]      { --ti: #6D97A6; --to: #171614; --tt: #A9C3CC; --tq: #22343C; }
+.theme-dark .callout[data-callout="wiki"]        { --ti: #9C9A93; --to: #171614; --tt: #9A9284; --tq: #2A2926; }
+.theme-dark .callout[data-callout="source-note"] { --ti: #E8B02A; --to: #171614; --tt: #F0C038; --tq: #3E3116; }
+.theme-dark .callout[data-callout="project"]     { --ti: #E8A08C; --to: #171614; --tt: #E8A08C; --tq: #3D211D; }
+.theme-dark .callout[data-callout="okr"]         { --ti: #8CC0D0; --to: #171614; --tt: #8CC0D0; --tq: #1B3138; }
+.theme-dark .callout[data-callout="goal"]        { --ti: #C4BBAA; --to: #171614; --tt: #C4BBAA; --tq: #2A2926; }
+.theme-dark .callout[data-callout="book"]        { --ti: #F0C038; --to: #171614; --tt: #F0C038; --tq: #3E3116; }
+.theme-dark .callout[data-callout="drive"]       { --ti: #D2E0E4; --to: #171614; --tt: #A9C3CC; --tq: #1B3138; }
+.theme-dark .callout[data-callout="capture"]     { --ti: #F7E3AE; --to: #171614; --tt: #F0C038; --tq: #2E2A1C; }
+
+/* Type ink lives on the view cssclass (kx-daily etc.), not on :has(banner).
+   :has() dies when the banner scrolls out of the rendered window — that was
+   Overdue going orange → gray. The class stays on the preview root. */
+.markdown-preview-view:has(.callout[data-callout="daily"]),
+.markdown-preview-view.kx-daily,
+.markdown-source-view.kx-daily       { --kx-type-ink: #C4472F; --kx-type-text: #A83A28; }
+.markdown-preview-view:has(.callout[data-callout="weekly"]),
+.markdown-preview-view.kx-weekly,
+.markdown-source-view.kx-weekly      { --kx-type-ink: #3F7D5F; --kx-type-text: #2E5D46; }
+.markdown-preview-view:has(.callout[data-callout="review"]),
+.markdown-preview-view.kx-review,
+.markdown-source-view.kx-review      { --kx-type-ink: #2E5D46; --kx-type-text: #2E5D46; }
+.markdown-preview-view:has(.callout[data-callout="person"]),
+.markdown-preview-view.kx-person,
+.markdown-source-view.kx-person      { --kx-type-ink: #8B3C2C; --kx-type-text: #8B3C2C; }
+.markdown-preview-view:has(.callout[data-callout="meeting"]),
+.markdown-preview-view.kx-meeting,
+.markdown-source-view.kx-meeting     { --kx-type-ink: #2C5C6B; --kx-type-text: #234A57; }
+.markdown-preview-view:has(.callout[data-callout="tracker"]),
+.markdown-preview-view.kx-tracker,
+.markdown-source-view.kx-tracker     { --kx-type-ink: #22415C; --kx-type-text: #22415C; }
+.markdown-preview-view:has(.callout[data-callout="digest"]),
+.markdown-preview-view.kx-digest,
+.markdown-source-view.kx-digest      { --kx-type-ink: #2F5D72; --kx-type-text: #22415C; }
+.markdown-preview-view:has(.callout[data-callout="ledger"]),
+.markdown-preview-view.kx-ledger,
+.markdown-source-view.kx-ledger      { --kx-type-ink: #A83A28; --kx-type-text: #A83A28; }
+.markdown-preview-view:has(.callout[data-callout="wiki"]),
+.markdown-preview-view.kx-wiki,
+.markdown-source-view.kx-wiki        { --kx-type-ink: #55565A; --kx-type-text: #3A3A3C; }
+.markdown-preview-view:has(.callout[data-callout="source-note"]),
+.markdown-preview-view.kx-source,
+.markdown-source-view.kx-source      { --kx-type-ink: #7A5708; --kx-type-text: #7A5708; }
+.markdown-preview-view:has(.callout[data-callout="project"]),
+.markdown-preview-view.wb-project    { --kx-type-ink: #B3503C; --kx-type-text: #8B3C2C; }
+.markdown-preview-view:has(.callout[data-callout="okr"]),
+.markdown-preview-view.wb-okr        { --kx-type-ink: #3B7484; --kx-type-text: #234A57; }
+.markdown-preview-view:has(.callout[data-callout="goal"]),
+.markdown-preview-view.wb-goal       { --kx-type-ink: #3A3A3C; --kx-type-text: #3A3A3C; }
+.markdown-preview-view:has(.callout[data-callout="book"]),
+.markdown-preview-view.kx-book,
+.markdown-source-view.kx-book        { --kx-type-ink: #B07D0C; --kx-type-text: #7A5708; }
+.markdown-preview-view:has(.callout[data-callout="drive"]),
+.markdown-preview-view.kx-drive,
+.markdown-source-view.kx-drive       { --kx-type-ink: #3F7387; --kx-type-text: #234A57; }
+.markdown-preview-view:has(.callout[data-callout="capture"]),
+.markdown-preview-view.kx-capture,
+.markdown-source-view.kx-capture     { --kx-type-ink: #D89810; --kx-type-text: #7A5708; }
+.markdown-preview-view:has(.callout[data-callout="raw"]),
+.markdown-preview-view.kx-raw,
+.markdown-source-view.kx-raw         { --kx-type-ink: var(--text-muted); --kx-type-text: var(--text-muted); }
+
+.theme-dark .markdown-preview-view:has(.callout[data-callout="daily"]),
+.theme-dark .markdown-preview-view.kx-daily,
+.theme-dark .markdown-source-view.kx-daily       { --kx-type-ink: #F0765A; --kx-type-text: #F5A08C; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="weekly"]),
+.theme-dark .markdown-preview-view.kx-weekly,
+.theme-dark .markdown-source-view.kx-weekly      { --kx-type-ink: #78B394; --kx-type-text: #8FC4A6; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="review"]),
+.theme-dark .markdown-preview-view.kx-review,
+.theme-dark .markdown-source-view.kx-review      { --kx-type-ink: #6BA286; --kx-type-text: #8FC4A6; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="person"]),
+.theme-dark .markdown-preview-view.kx-person,
+.theme-dark .markdown-source-view.kx-person      { --kx-type-ink: #CE7C6B; --kx-type-text: #EE8B80; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="meeting"]),
+.theme-dark .markdown-preview-view.kx-meeting,
+.theme-dark .markdown-source-view.kx-meeting     { --kx-type-ink: #6A9AA8; --kx-type-text: #6A9AA8; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="tracker"]),
+.theme-dark .markdown-preview-view.kx-tracker,
+.theme-dark .markdown-source-view.kx-tracker     { --kx-type-ink: #A9C3CC; --kx-type-text: #A9C3CC; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="digest"]),
+.theme-dark .markdown-preview-view.kx-digest,
+.theme-dark .markdown-source-view.kx-digest      { --kx-type-ink: #6D97A6; --kx-type-text: #A9C3CC; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="ledger"]),
+.theme-dark .markdown-preview-view.kx-ledger,
+.theme-dark .markdown-source-view.kx-ledger      { --kx-type-ink: #F5A08C; --kx-type-text: #F5A08C; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="wiki"]),
+.theme-dark .markdown-preview-view.kx-wiki,
+.theme-dark .markdown-source-view.kx-wiki        { --kx-type-ink: #9C9A93; --kx-type-text: #9A9284; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="source-note"]),
+.theme-dark .markdown-preview-view.kx-source,
+.theme-dark .markdown-source-view.kx-source      { --kx-type-ink: #E8B02A; --kx-type-text: #F0C038; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="project"]),
+.theme-dark .markdown-preview-view.wb-project    { --kx-type-ink: #E8A08C; --kx-type-text: #E8A08C; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="okr"]),
+.theme-dark .markdown-preview-view.wb-okr        { --kx-type-ink: #8CC0D0; --kx-type-text: #8CC0D0; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="goal"]),
+.theme-dark .markdown-preview-view.wb-goal       { --kx-type-ink: #C4BBAA; --kx-type-text: #C4BBAA; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="book"]),
+.theme-dark .markdown-preview-view.kx-book,
+.theme-dark .markdown-source-view.kx-book        { --kx-type-ink: #F0C038; --kx-type-text: #F0C038; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="drive"]),
+.theme-dark .markdown-preview-view.kx-drive,
+.theme-dark .markdown-source-view.kx-drive       { --kx-type-ink: #D2E0E4; --kx-type-text: #A9C3CC; }
+.theme-dark .markdown-preview-view:has(.callout[data-callout="capture"]),
+.theme-dark .markdown-preview-view.kx-capture,
+.theme-dark .markdown-source-view.kx-capture     { --kx-type-ink: #F7E3AE; --kx-type-text: #F0C038; }
+
+.wb-project { --kx-type-ink: #B3503C; --kx-type-text: #8B3C2C; }
+.wb-okr     { --kx-type-ink: #3B7484; --kx-type-text: #234A57; }
+.wb-goal    { --kx-type-ink: #3A3A3C; --kx-type-text: #3A3A3C; }
+.theme-dark .wb-project { --kx-type-ink: #E8A08C; --kx-type-text: #E8A08C; }
+.theme-dark .wb-okr     { --kx-type-ink: #8CC0D0; --kx-type-text: #8CC0D0; }
+.theme-dark .wb-goal    { --kx-type-ink: #C4BBAA; --kx-type-text: #C4BBAA; }
+
+/* ── typed banner: letter tile + Lucide + caps kind, no fill ── */
+.callout[data-callout="daily"],
+.callout[data-callout="weekly"],
+.callout[data-callout="review"],
+.callout[data-callout="person"],
+.callout[data-callout="meeting"],
+.callout[data-callout="tracker"],
+.callout[data-callout="digest"],
+.callout[data-callout="ledger"],
+.callout[data-callout="wiki"],
+.callout[data-callout="source-note"],
+.callout[data-callout="project"],
+.callout[data-callout="okr"],
+.callout[data-callout="goal"],
+.callout[data-callout="book"],
+.callout[data-callout="drive"],
+.callout[data-callout="capture"],
+.callout[data-callout="raw"] {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 var(--space-lg);
+}
+.callout[data-callout="daily"] .callout-title,
+.callout[data-callout="weekly"] .callout-title,
+.callout[data-callout="review"] .callout-title,
+.callout[data-callout="person"] .callout-title,
+.callout[data-callout="meeting"] .callout-title,
+.callout[data-callout="tracker"] .callout-title,
+.callout[data-callout="digest"] .callout-title,
+.callout[data-callout="ledger"] .callout-title,
+.callout[data-callout="wiki"] .callout-title,
+.callout[data-callout="source-note"] .callout-title,
+.callout[data-callout="project"] .callout-title,
+.callout[data-callout="okr"] .callout-title,
+.callout[data-callout="goal"] .callout-title,
+.callout[data-callout="book"] .callout-title,
+.callout[data-callout="drive"] .callout-title,
+.callout[data-callout="capture"] .callout-title,
+.callout[data-callout="raw"] .callout-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: none;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+/* letter tile on the title, so Lucide sits between tile and kind */
+.callout[data-callout="daily"] .callout-title::before,
+.callout[data-callout="weekly"] .callout-title::before,
+.callout[data-callout="review"] .callout-title::before,
+.callout[data-callout="person"] .callout-title::before,
+.callout[data-callout="meeting"] .callout-title::before,
+.callout[data-callout="tracker"] .callout-title::before,
+.callout[data-callout="digest"] .callout-title::before,
+.callout[data-callout="ledger"] .callout-title::before,
+.callout[data-callout="wiki"] .callout-title::before,
+.callout[data-callout="source-note"] .callout-title::before,
+.callout[data-callout="project"] .callout-title::before,
+.callout[data-callout="okr"] .callout-title::before,
+.callout[data-callout="goal"] .callout-title::before,
+.callout[data-callout="book"] .callout-title::before,
+.callout[data-callout="drive"] .callout-title::before,
+.callout[data-callout="capture"] .callout-title::before,
+.callout[data-callout="raw"] .callout-title::before {
+  display: inline-grid;
+  place-items: center;
+  width: 25.9px;
+  height: 25.9px;
+  border-radius: 2.4px;
+  background: var(--ti);
+  color: var(--to);
+  font-weight: 600;
+  font-size: 12.6px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.callout[data-callout="daily"] .callout-title::before       { content: "D"; }
+.callout[data-callout="weekly"] .callout-title::before      { content: "W"; }
+.callout[data-callout="review"] .callout-title::before      { content: "Q"; }
+.callout[data-callout="person"] .callout-title::before      { content: "P"; }
+.callout[data-callout="meeting"] .callout-title::before     { content: "M"; }
+.callout[data-callout="tracker"] .callout-title::before     { content: "T"; }
+.callout[data-callout="digest"] .callout-title::before      { content: "E"; }
+.callout[data-callout="ledger"] .callout-title::before      { content: "L"; }
+.callout[data-callout="wiki"] .callout-title::before        { content: "K"; }
+.callout[data-callout="source-note"] .callout-title::before { content: "S"; }
+.callout[data-callout="project"] .callout-title::before     { content: "J"; }
+.callout[data-callout="okr"] .callout-title::before         { content: "O"; }
+.callout[data-callout="goal"] .callout-title::before        { content: "A"; }
+.callout[data-callout="book"] .callout-title::before        { content: "B"; }
+.callout[data-callout="drive"] .callout-title::before       { content: "G"; }
+.callout[data-callout="capture"] .callout-title::before     { content: "C"; }
+.callout[data-callout="raw"] .callout-title::before {
+  content: "R";
+  background: transparent;
+  color: var(--ti);
+  border: 1.5px dashed var(--ti);
+}
+
+/* Lucide icon — shown, sized to sit with the caps kind */
+.callout[data-callout="daily"] .callout-icon,
+.callout[data-callout="weekly"] .callout-icon,
+.callout[data-callout="review"] .callout-icon,
+.callout[data-callout="person"] .callout-icon,
+.callout[data-callout="meeting"] .callout-icon,
+.callout[data-callout="tracker"] .callout-icon,
+.callout[data-callout="digest"] .callout-icon,
+.callout[data-callout="ledger"] .callout-icon,
+.callout[data-callout="wiki"] .callout-icon,
+.callout[data-callout="source-note"] .callout-icon,
+.callout[data-callout="project"] .callout-icon,
+.callout[data-callout="okr"] .callout-icon,
+.callout[data-callout="goal"] .callout-icon,
+.callout[data-callout="book"] .callout-icon,
+.callout[data-callout="drive"] .callout-icon,
+.callout[data-callout="capture"] .callout-icon,
+.callout[data-callout="raw"] .callout-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin: 0;
+  color: var(--text-muted);
+  opacity: 1;
+}
+.callout[data-callout="daily"] .callout-icon svg,
+.callout[data-callout="weekly"] .callout-icon svg,
+.callout[data-callout="review"] .callout-icon svg,
+.callout[data-callout="person"] .callout-icon svg,
+.callout[data-callout="meeting"] .callout-icon svg,
+.callout[data-callout="tracker"] .callout-icon svg,
+.callout[data-callout="digest"] .callout-icon svg,
+.callout[data-callout="ledger"] .callout-icon svg,
+.callout[data-callout="wiki"] .callout-icon svg,
+.callout[data-callout="source-note"] .callout-icon svg,
+.callout[data-callout="project"] .callout-icon svg,
+.callout[data-callout="okr"] .callout-icon svg,
+.callout[data-callout="goal"] .callout-icon svg,
+.callout[data-callout="book"] .callout-icon svg,
+.callout[data-callout="drive"] .callout-icon svg,
+.callout[data-callout="capture"] .callout-icon svg,
+.callout[data-callout="raw"] .callout-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+}
+
+.callout[data-callout="daily"] .callout-title-inner,
+.callout[data-callout="weekly"] .callout-title-inner,
+.callout[data-callout="review"] .callout-title-inner,
+.callout[data-callout="person"] .callout-title-inner,
+.callout[data-callout="meeting"] .callout-title-inner,
+.callout[data-callout="tracker"] .callout-title-inner,
+.callout[data-callout="digest"] .callout-title-inner,
+.callout[data-callout="ledger"] .callout-title-inner,
+.callout[data-callout="wiki"] .callout-title-inner,
+.callout[data-callout="source-note"] .callout-title-inner,
+.callout[data-callout="project"] .callout-title-inner,
+.callout[data-callout="okr"] .callout-title-inner,
+.callout[data-callout="goal"] .callout-title-inner,
+.callout[data-callout="book"] .callout-title-inner,
+.callout[data-callout="drive"] .callout-title-inner,
+.callout[data-callout="capture"] .callout-title-inner,
+.callout[data-callout="raw"] .callout-title-inner {
+  font-size: 12.6px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* banner sub-line lives in callout content */
+.callout[data-callout="daily"] .callout-content,
+.callout[data-callout="weekly"] .callout-content,
+.callout[data-callout="review"] .callout-content,
+.callout[data-callout="person"] .callout-content,
+.callout[data-callout="meeting"] .callout-content,
+.callout[data-callout="tracker"] .callout-content,
+.callout[data-callout="digest"] .callout-content,
+.callout[data-callout="ledger"] .callout-content,
+.callout[data-callout="wiki"] .callout-content,
+.callout[data-callout="source-note"] .callout-content,
+.callout[data-callout="project"] .callout-content,
+.callout[data-callout="okr"] .callout-content,
+.callout[data-callout="goal"] .callout-content,
+.callout[data-callout="book"] .callout-content,
+.callout[data-callout="drive"] .callout-content,
+.callout[data-callout="capture"] .callout-content,
+.callout[data-callout="raw"] .callout-content {
+  padding: var(--space-3xs) 0 0 41.8px; /* tile 25.9 + gap 9.9 + icon gap-ish */
+}
+.callout[data-callout="daily"] .callout-content p,
+.callout[data-callout="weekly"] .callout-content p,
+.callout[data-callout="review"] .callout-content p,
+.callout[data-callout="person"] .callout-content p,
+.callout[data-callout="meeting"] .callout-content p,
+.callout[data-callout="tracker"] .callout-content p,
+.callout[data-callout="digest"] .callout-content p,
+.callout[data-callout="ledger"] .callout-content p,
+.callout[data-callout="wiki"] .callout-content p,
+.callout[data-callout="source-note"] .callout-content p,
+.callout[data-callout="project"] .callout-content p,
+.callout[data-callout="okr"] .callout-content p,
+.callout[data-callout="goal"] .callout-content p,
+.callout[data-callout="book"] .callout-content p,
+.callout[data-callout="drive"] .callout-content p,
+.callout[data-callout="capture"] .callout-content p,
+.callout[data-callout="raw"] .callout-content p {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.272;
+  color: var(--text-muted);
+  max-width: none;
+}
+
+.callout[data-callout="raw"] {
+  border: 1.5px dashed var(--text-muted);
+  border-radius: 3.8px;
+  padding: var(--space-sm);
+}
+
+/* ── generic callouts: hairline left, no fill ── */
+.callout {
+  background: none;
+  border: none;
+  border-left: 1.5px solid rgb(var(--callout-color, 140, 140, 140));
+  border-radius: 0;
+  padding: 0 0 0 9.9px;
+  margin: 0 0 var(--space-md);
+}
+.callout .callout-title { background: none; padding: 0; }
+.callout .callout-title-inner {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--text-heading);
+}
+.callout .callout-icon {
+  color: var(--text-muted);
+  width: 16px;
+  height: 16px;
+}
+.callout .callout-content p {
+  margin: 0;
+  font-size: 14.2px;
+  color: var(--text-normal);
+  max-width: none;
+}
+
+.callout[data-callout="summary"],
+.callout[data-callout="quote"],
+.callout[data-callout="note"] {
+  --callout-color: 140, 140, 140;
+  border-left-color: var(--blockquote-border-color);
+}
+.callout[data-callout="summary"] .callout-icon,
+.callout[data-callout="note"] .callout-icon { display: none; }
+
+.callout[data-callout="important"],
+.callout[data-callout="stop"] {
+  --callout-icon: lucide-hand;
+  border-left-color: var(--interactive-accent);
+}
+.callout[data-callout="success"] { --callout-icon: lucide-check; border-left-color: #78B394; }
+.callout[data-callout="warning"] { --callout-icon: lucide-circle-alert; border-left-color: var(--text-muted); }
+.callout[data-callout="info"]    { --callout-icon: lucide-check; }
+
+.callout[data-callout="endstate"] { border-left-color: var(--blockquote-border-color); }
+.callout[data-callout="endstate"] .callout-icon { display: none; }
+.callout[data-callout="endstate"] .callout-title-inner {
+  font-size: 9.9px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.callout[data-callout="endstate"] .callout-content p {
+  font-size: 20.4px;
+  font-weight: 600;
+  line-height: 1.272;
+  color: var(--text-heading);
+  max-width: 62ch;
+}
+.callout[data-callout="endstate"] .callout-content p ~ p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.618;
+  color: var(--text-normal);
+}
+
+.callout[data-callout="chief-of-staff"] {
+  background: none;
+  border: none;
+  border-left: 1.5px solid #3B7484;
+  border-radius: 0;
+  padding: 0 0 0 9.9px;
+}
+.theme-dark .callout[data-callout="chief-of-staff"] { border-left-color: #8CC0D0; }
+.callout[data-callout="chief-of-staff"] .callout-icon { display: none; }
+
+.callout[data-callout="machine"] {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  padding: 9.9px 0 0;
+  margin-top: var(--space-xl);
+  opacity: 0.85;
+}
+.callout[data-callout="machine"] .callout-title {
+  align-items: center;
+  gap: 6.1px;
+}
+.callout[data-callout="machine"] .callout-fold {
+  display: none;
+}
+.callout[data-callout="machine"] .callout-title::before {
+  content: "+";
+  font-family: var(--font-mono, inherit);
+  font-size: 9.9px;
+  color: var(--text-muted);
+  line-height: 1;
+}
+.callout[data-callout="machine"]:not(.is-collapsed) .callout-title::before {
+  content: "-";
+}
+.callout[data-callout="machine"] .callout-title-inner {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.6px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.callout[data-callout="machine"] { --callout-icon: lucide-code; }
+.callout[data-callout="machine"] .callout-icon {
+  display: flex;
+  width: 12.6px;
+  height: 12.6px;
+  color: var(--text-muted);
+}
+
+/* ── tags — DENSE marks, family hue, no fill ── */
+a.tag, .cm-hashtag {
+  background: none !important;
+  padding: 0 !important;
+  font-size: 12.6px;
+  font-weight: 500;
+  border-radius: 0;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+a.tag[href^="#person/"], [class*="cm-tag-person"] { color: #22415C; }
+a.tag[href^="#person/"]::before { content: "@"; opacity: 1; margin-right: 0.05em; }
+a.tag[href^="#role/"],   [class*="cm-tag-role"]   { color: #8B3C2C; }
+a.tag[href^="#aor/"],    [class*="cm-tag-aor"]    { color: #234A57; }
+a.tag[href^="#thread/"], [class*="cm-tag-thread"] { color: #2E5D46; }
+a.tag[href^="#thread/project/"], [class*="cm-tag-thread-project"] { color: #7A5708; }
+a.tag[href^="#status/"], [class*="cm-tag-status"] { color: #55565A; }
+a.tag[href="#task"], .cm-tag-task { color: #A83A28; font-weight: 600; }
+a.tag[href^="#role/"]::before,
+a.tag[href^="#aor/"]::before,
+a.tag[href^="#thread/"]::before,
+a.tag[href^="#status/"]::before {
+  content: "●";
+  font-size: 0.55em;
+  vertical-align: 0.2em;
+  opacity: 0.5;
+  margin-right: 0.28em;
+}
+
+.theme-dark a.tag[href^="#person/"], .theme-dark [class*="cm-tag-person"] { color: #A9C3CC; }
+.theme-dark a.tag[href^="#role/"],   .theme-dark [class*="cm-tag-role"]   { color: #EE8B80; }
+.theme-dark a.tag[href^="#aor/"],    .theme-dark [class*="cm-tag-aor"]    { color: #8FBAC6; }
+.theme-dark a.tag[href^="#thread/"], .theme-dark [class*="cm-tag-thread"] { color: #8FC4A6; }
+.theme-dark a.tag[href^="#thread/project/"], .theme-dark [class*="cm-tag-thread-project"] { color: #F0C038; }
+.theme-dark a.tag[href^="#status/"], .theme-dark [class*="cm-tag-status"] { color: #9A9284; }
+.theme-dark a.tag[href="#task"],     .theme-dark .cm-tag-task             { color: #F5A08C; }
+
+.tag-pane-tag .tag-pane-tag-text { font-weight: 500; }
+
+/* Pending by AOR (daily note): implements Claude Design 2026-10-05-aor-watch / PendingByAOR.html; was cpo-pending. Scoped to the callout only.
+   The vault theme has no trend tokens yet (U1e drift), so trend-bad is the kit's value: #D14B4B dark, #A62E2E light.
+   No --tick-width token in the vault theme, so the kit value 1.5px is set directly. */
+.callout:is([data-callout="pending-by-aor"], [data-callout="pending"], [data-callout="inbox-overview"]) {
+  --callout-color: var(--text-muted);
+  --callout-icon: lucide-list-checks;
+  background: transparent; border: 0; padding: 0;
+  border-top: var(--rule-width) solid var(--background-modifier-border);
+}
+.callout:is([data-callout="pending-by-aor"], [data-callout="pending"], [data-callout="inbox-overview"]) .callout-title {
+  font-size: var(--text-xs); color: var(--text-muted);
+  font-weight: var(--weight-regular); padding: var(--space-xs) 0;
+}
+/* level 1 group = AOR name */
+.callout:is([data-callout="pending-by-aor"], [data-callout="pending"], [data-callout="inbox-overview"]) h4.tasks-group-heading {
+  font-size: var(--text-xs); letter-spacing: 0; text-transform: none;
+  color: var(--text-normal); font-weight: var(--weight-semibold);
+  margin: var(--space-md) 0 0; padding-top: var(--space-xs);
+  border-top: 1.5px solid var(--text-normal);
+}
+/* level 2 group = ledger stage */
+.callout:is([data-callout="pending-by-aor"], [data-callout="pending"], [data-callout="inbox-overview"]) h5.tasks-group-heading {
+  font-size: var(--text-2xs); letter-spacing: var(--tracking-caps);
+  text-transform: uppercase; color: var(--text-muted);
+  font-weight: var(--weight-medium); margin: var(--space-sm) 0 0;
+  padding-top: var(--space-xs);
+  border-top: var(--rule-width) solid var(--background-modifier-border);
+}
+.callout:is([data-callout="pending-by-aor"], [data-callout="pending"], [data-callout="inbox-overview"]) .task-list-item {
+  font-size: var(--text-xs); line-height: var(--leading-snug);
+  padding: var(--space-xs) 0;
+  border-bottom: var(--rule-width) solid var(--background-modifier-border);
+}
+.callout:is([data-callout="pending-by-aor"], [data-callout="pending"], [data-callout="inbox-overview"]) .task-list-item mark {
+  background: transparent; color: #D14B4B; font-weight: var(--weight-medium);
+}
+.theme-light .callout:is([data-callout="pending-by-aor"], [data-callout="pending"], [data-callout="inbox-overview"]) .task-list-item mark { color: #A62E2E; }
+.callout:is([data-callout="pending-by-aor"], [data-callout="pending"], [data-callout="inbox-overview"]) .task-list-item em {
+  font-style: normal; color: var(--text-muted);
+}
+
+/* Daily note redo: implements Claude Design 2026-10-05-aor-watch / DailyNoteV2.html and AORThreadNote.html (spec blocks, verbatim). */
+/* 2. Inbox overview: plain list lines take the task-row rhythm */
+.callout[data-callout="inbox-overview"] li {
+  font-size: var(--text-xs); line-height: var(--leading-snug);
+  padding: var(--space-xs) 0; margin-inline-start: 0; list-style: none;
+  border-bottom: var(--rule-width) solid var(--background-modifier-border);
+}
+.callout[data-callout="inbox-overview"] .list-bullet { display: none; }
+.callout[data-callout="inbox-overview"] em { font-style: normal; color: var(--text-muted); }
+.callout[data-callout="inbox-overview"] p > strong:first-child {
+  font-size: var(--text-2xs); letter-spacing: var(--tracking-caps);
+  text-transform: uppercase; color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+
+/* 3. My tasks and Delegated: trend ink on the due date only, once past */
+.callout[data-callout="pending"] .task-list-item[data-task-due^="past"] .task-due {
+  color: #D14B4B; font-weight: var(--weight-medium);
+}
+.theme-light .callout[data-callout="pending"] .task-list-item[data-task-due^="past"] .task-due { color: #A62E2E; }
+
+/* Thread note: ==figure== in trend ink, *text* muted.
+   Scoped to the kx-digest view, so other digests change only if they use == or *. */
+.markdown-preview-view.kx-digest mark { background: transparent; color: #D14B4B; font-weight: var(--weight-medium); }
+.theme-light .markdown-preview-view.kx-digest mark { color: #A62E2E; }
+.markdown-preview-view.kx-digest li em { font-style: normal; color: var(--text-muted); }

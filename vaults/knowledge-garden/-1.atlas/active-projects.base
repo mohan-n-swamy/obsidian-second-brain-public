@@ -1,0 +1,11 @@
+filters:
+  and:
+    - file.inFolder("1.field/projects")
+views:
+  - type: table
+    name: Active Projects
+    order:
+      - file.name
+      - date
+      - status
+      - owner
