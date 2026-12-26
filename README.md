@@ -28,6 +28,8 @@ When it works, you see JSON lint output with `"issue_counts": {}` from `bin/vaul
 
 Prerequisites: Python 3.10+ (with `venv`), `make`.
 
+Next: open `vaults/knowledge-garden` and `vaults/engineering-hub` in Obsidian, then turn on Settings -> Appearance -> CSS Snippets.
+
 ## Configure for Your Organization
 
 Set your inputs in `.env` (see `.env.example` for every option):
