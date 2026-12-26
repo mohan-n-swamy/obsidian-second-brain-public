@@ -18,16 +18,15 @@ Single-vault PKM setups collapse once AI coding agents and background bots join 
 - Report-only `bin/vault-linter.py` checking dead Dataview queries, folder depth ceilings, unbalanced markers, and PII phone/WhatsApp leaks.
 - Collision-free `bin/bot-outbox-collect.py` enforcing single-writer safety for background agents.
 
-## Quickstart (Under 5 Minutes)
+## Quickstart
 
 ```bash
-git clone https://github.com/mohan-n-swamy/obsidian-second-brain-public.git
-cd obsidian-second-brain-public
-cp .env.example .env
-python3 bin/vault-linter.py vaults/knowledge-garden --strict
-pytest -q tests/
-# Open vaults/knowledge-garden and vaults/engineering-hub in Obsidian -> Settings -> Appearance -> CSS Snippets ON
+git clone https://github.com/mohan-n-swamy/obsidian-second-brain-public.git && cd obsidian-second-brain-public && make start
 ```
+
+When it works, you see JSON lint output with `"issue_counts": {}` from `bin/vault-linter.py` followed by `Ran 2 tests` and `OK` from `unittest`.
+
+Prerequisites: Python 3.10+ (with `venv`), `make`.
 
 ## Configure for Your Organization
 
