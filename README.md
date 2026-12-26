@@ -1,5 +1,7 @@
 # Obsidian Second Brain — Two-Vault AI Knowledge System
 
+[![Start](https://github.com/mohan-n-swamy/obsidian-second-brain-public/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/obsidian-second-brain-public/actions/workflows/start.yml)
+
 A local-first Two-Vault Obsidian starter system built for human clarity and AI agent interoperability — pairing an Active Engineering Hub (`projects.yaml`) with an Evergreen Knowledge Garden (PARA + `-1.atlas` MOCs + `.base` views), golden-ratio CSS typography snippets, a report-only vault linter, and a collision-proof `bot-inbox` outbox.
 
 ![Obsidian Second Brain — Two-Vault AI Knowledge System Overview](docs/screens/overview.png)
